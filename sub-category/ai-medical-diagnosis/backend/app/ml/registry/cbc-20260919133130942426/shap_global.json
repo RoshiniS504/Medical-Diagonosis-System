@@ -1,0 +1,60 @@
+{
+  "feature_importance_ranking": [
+    {
+      "feature": "HGB",
+      "mean_abs_shap": 0.2357192645961689
+    },
+    {
+      "feature": "MCV",
+      "mean_abs_shap": 0.13108664386853014
+    },
+    {
+      "feature": "MCHC",
+      "mean_abs_shap": 0.1140341778827886
+    },
+    {
+      "feature": "MCH",
+      "mean_abs_shap": 0.08105233051939327
+    },
+    {
+      "feature": "PLT",
+      "mean_abs_shap": 0.07727263864695835
+    },
+    {
+      "feature": "WBC",
+      "mean_abs_shap": 0.027100198624483575
+    },
+    {
+      "feature": "RBC",
+      "mean_abs_shap": 0.02314483346825917
+    },
+    {
+      "feature": "HCT",
+      "mean_abs_shap": 0.018067733255574866
+    },
+    {
+      "feature": "PCT",
+      "mean_abs_shap": 0.014261850849699503
+    },
+    {
+      "feature": "NEUTp",
+      "mean_abs_shap": 0.004604393408598719
+    },
+    {
+      "feature": "NEUTn",
+      "mean_abs_shap": 0.002073031803897848
+    },
+    {
+      "feature": "LYMn",
+      "mean_abs_shap": 0.00196392651330977
+    },
+    {
+      "feature": "PDW",
+      "mean_abs_shap": 0.0017234912664647163
+    },
+    {
+      "feature": "LYMp",
+      "mean_abs_shap": 0.0013833729530202063
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$comment": "Versioned, transparent rule set for condition_type=diabetes, rebuilt for the new HbA1c/blood-glucose-based dataset. Test names map 1:1 onto app/ml/preprocessing/pipeline_diabetes.py's features via app/ml/inference/feature_mapping_diabetes.py.",
+  "ruleset_version": "2.0.0",
+  "rules": [
+    {
+      "id": "RULE-D01",
+      "version": "2.0",
+      "conditions": ["excessive thirst", "frequent urination", "blurred vision", "unexplained weight loss"],
+      "recommended_test": "Fasting Blood Glucose Test",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: excessive thirst / frequent urination / blurred vision / unexplained weight loss are classic hyperglycemia symptoms warranting a fasting glucose test."
+    },
+    {
+      "id": "RULE-D02",
+      "version": "2.0",
+      "conditions": ["excessive thirst", "frequent urination", "fatigue"],
+      "recommended_test": "HbA1c Test",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: the same hyperglycemia symptom cluster also warrants an HbA1c test, a 3-month average blood sugar measure."
+    },
+    {
+      "id": "RULE-D03",
+      "version": "2.0",
+      "conditions": ["increased hunger"],
+      "recommended_test": "Body Mass Index (BMI) Measurement",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: increased hunger warrants a BMI measurement as part of baseline metabolic assessment."
+    },
+    {
+      "id": "RULE-D04",
+      "version": "2.0",
+      "conditions": ["fatigue"],
+      "recommended_test": "Hypertension History",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: fatigue warrants recording hypertension history, a documented risk factor for this dataset's population."
+    },
+    {
+      "id": "RULE-D05",
+      "version": "2.0",
+      "conditions": ["numbness or tingling"],
+      "recommended_test": "Heart Disease History",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: numbness or tingling (possible neuropathy) warrants recording cardiovascular comorbidity history."
+    },
+    {
+      "id": "RULE-D06",
+      "version": "2.0",
+      "conditions": [
+        "excessive thirst",
+        "frequent urination",
+        "increased hunger",
+        "unexplained weight loss",
+        "fatigue",
+        "blurred vision",
+        "slow healing sores",
+        "numbness or tingling"
+      ],
+      "recommended_test": "Smoking History Assessment",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: any reported diabetes-related symptom warrants recording smoking history, a documented risk factor for this dataset's population."
+    }
+  ]
+}

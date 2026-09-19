@@ -1,0 +1,86 @@
+{
+  "$comment": "Versioned, transparent rule set for condition_type=heart_disease (master prompt §15-16), consumed only by rule_engine_service.py. Reworked in the multi-disease expansion around backend/app/ml/datasets/heart_disease/heart.csv's actual 11 features (Age, Sex, ChestPainType, RestingBP, Cholesterol, FastingBS, RestingECG, MaxHR, ExerciseAngina, Oldpeak, ST_Slope) — this dataset has no `thal`/`ca`, so the earlier Thalassemia Screening / Fluoroscopy rules are retired; Chest Pain Type Assessment and Exercise ST Segment Slope are new, resolving what were previously permanently-missing model features. RULE-H10 (fever -> CBC) is kept as a generically reasonable clinical recommendation even though CBC isn't one of the model's 11 features — the rule engine's job is clinically-relevant test recommendation, not exclusively feeding the model.",
+  "ruleset_version": "2.0.0",
+  "rules": [
+    {
+      "id": "RULE-H01",
+      "version": "1.0",
+      "conditions": ["chest pain"],
+      "recommended_test": "Chest Pain Type Assessment",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: chest pain warrants clinical characterization of the pain type (typical angina / atypical angina / non-anginal pain / asymptomatic)."
+    },
+    {
+      "id": "RULE-H02",
+      "version": "1.0",
+      "conditions": ["chest pain"],
+      "recommended_test": "Resting Blood Pressure Measurement",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: chest pain warrants a resting blood pressure measurement."
+    },
+    {
+      "id": "RULE-H03",
+      "version": "1.0",
+      "conditions": ["chest pain"],
+      "recommended_test": "Lipid Panel (Serum Cholesterol)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: chest pain warrants a cholesterol check as part of baseline cardiac risk assessment."
+    },
+    {
+      "id": "RULE-H04",
+      "version": "1.0",
+      "conditions": ["chest pain"],
+      "recommended_test": "Fasting Blood Sugar",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: chest pain warrants a fasting blood sugar check as part of baseline cardiac risk assessment."
+    },
+    {
+      "id": "RULE-H05",
+      "version": "1.0",
+      "conditions": ["chest pain"],
+      "recommended_test": "Resting Electrocardiogram (ECG)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: chest pain warrants a baseline resting ECG to assess cardiac electrical activity."
+    },
+    {
+      "id": "RULE-H06",
+      "version": "1.0",
+      "conditions": ["exercise induced angina"],
+      "recommended_test": "Exercise ST Depression (Oldpeak)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: pain during exertion warrants an exercise stress test measuring ST-segment depression."
+    },
+    {
+      "id": "RULE-H07",
+      "version": "1.0",
+      "conditions": ["exercise induced angina"],
+      "recommended_test": "Exercise ST Segment Slope",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: pain during exertion warrants characterizing the slope of the peak exercise ST segment."
+    },
+    {
+      "id": "RULE-H08",
+      "version": "1.0",
+      "conditions": ["exercise induced angina"],
+      "recommended_test": "Maximum Heart Rate Assessment",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: pain during exertion warrants measuring maximum heart rate achieved during exercise."
+    },
+    {
+      "id": "RULE-H09",
+      "version": "1.0",
+      "conditions": ["palpitations"],
+      "recommended_test": "Resting Electrocardiogram (ECG)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: palpitations warrant a resting ECG to check for rhythm abnormalities."
+    },
+    {
+      "id": "RULE-H10",
+      "version": "1.0",
+      "conditions": ["fever"],
+      "recommended_test": "Complete Blood Count (CBC)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: fever warrants a complete blood count to check for infection/inflammation markers. (General clinical recommendation — not one of the model's 11 prediction features.)"
+    }
+  ]
+}

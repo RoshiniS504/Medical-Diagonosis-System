@@ -1,0 +1,66 @@
+{
+  "$comment": "Versioned, deterministic phrase-to-symptom lookup for condition_type=thyroid (master prompt §14). Deliberately simple substring matching, not ML/NLP.",
+  "synonyms_version": "1.0.0",
+  "symptoms": [
+    {
+      "name": "fatigue",
+      "category": "general",
+      "phrases": ["fatigue", "tiredness", "exhausted", "low energy", "no energy"]
+    },
+    {
+      "name": "cold intolerance",
+      "category": "endocrine",
+      "phrases": ["cold intolerance", "always cold", "feeling cold", "sensitive to cold"]
+    },
+    {
+      "name": "heat intolerance",
+      "category": "endocrine",
+      "phrases": ["heat intolerance", "always hot", "sensitive to heat", "excessive sweating"]
+    },
+    {
+      "name": "weight gain",
+      "category": "endocrine",
+      "phrases": ["weight gain", "gaining weight", "unexplained weight gain"]
+    },
+    {
+      "name": "unexplained weight loss",
+      "category": "endocrine",
+      "phrases": ["weight loss", "losing weight", "unexplained weight loss", "losing weight without trying"]
+    },
+    {
+      "name": "rapid heartbeat",
+      "category": "cardiovascular",
+      "phrases": ["rapid heartbeat", "racing heart", "palpitations", "fast heart rate", "heart racing"]
+    },
+    {
+      "name": "anxiety",
+      "category": "psychological",
+      "phrases": ["anxiety", "anxious", "nervousness", "feeling on edge"]
+    },
+    {
+      "name": "dry skin",
+      "category": "dermatological",
+      "phrases": ["dry skin", "flaky skin"]
+    },
+    {
+      "name": "hair loss",
+      "category": "dermatological",
+      "phrases": ["hair loss", "thinning hair", "losing hair"]
+    },
+    {
+      "name": "neck swelling",
+      "category": "endocrine",
+      "phrases": ["neck swelling", "swollen neck", "goiter", "lump in neck", "neck lump"]
+    },
+    {
+      "name": "constipation",
+      "category": "gastrointestinal",
+      "phrases": ["constipation", "constipated", "infrequent bowel movements"]
+    },
+    {
+      "name": "muscle weakness",
+      "category": "musculoskeletal",
+      "phrases": ["muscle weakness", "weak muscles", "muscle fatigue"]
+    }
+  ]
+}

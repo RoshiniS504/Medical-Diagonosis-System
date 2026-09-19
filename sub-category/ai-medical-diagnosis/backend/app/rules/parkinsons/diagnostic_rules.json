@@ -1,0 +1,23 @@
+{
+  "$comment": "Versioned, transparent rule set for condition_type=parkinsons (master prompt §15-16). Unlike heart_disease/diabetes, there is exactly one recommended test here — a voice recording — because all 22 of this dataset's model features come from a single sustained-vowel acoustic analysis, not multiple independent lab measurements. Reported through the same test_recommendations mechanism as every other condition for consistency, even though the actual data-collection step (POST /api/v1/voice-samples, not /api/v1/laboratory) is different.",
+  "ruleset_version": "1.0.0",
+  "rules": [
+    {
+      "id": "RULE-P01",
+      "version": "1.0",
+      "conditions": [
+        "tremor",
+        "muscle stiffness",
+        "slowness of movement",
+        "balance problems",
+        "soft or monotone voice",
+        "small handwriting",
+        "reduced facial expression",
+        "loss of sense of smell"
+      ],
+      "recommended_test": "Voice Acoustic Analysis",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: any reported early Parkinson's-related symptom warrants a voice-acoustic analysis (sustained-vowel recording) — the model's only input for this condition."
+    }
+  ]
+}

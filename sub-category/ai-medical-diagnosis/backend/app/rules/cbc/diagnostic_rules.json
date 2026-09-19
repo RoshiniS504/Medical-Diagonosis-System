@@ -1,0 +1,88 @@
+{
+  "$comment": "Versioned, transparent rule set for condition_type=cbc, consumed only by rule_engine_service.py. Test names map 1:1 onto diagnosed_cbc_data_v4.csv's features via app/ml/inference/feature_mapping_cbc.py. A full CBC panel is one blood draw reported as 14 line items, so most symptom clusters here recommend the same handful of core indices (WBC/HGB/PLT) plus red-cell indices relevant to anemia specifically.",
+  "ruleset_version": "1.0.0",
+  "rules": [
+    {
+      "id": "RULE-C01",
+      "version": "1.0",
+      "conditions": ["pale skin", "weakness", "shortness of breath"],
+      "recommended_test": "Hemoglobin (HGB)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: pale skin, weakness, and shortness of breath are classic anemia symptoms warranting a hemoglobin measurement."
+    },
+    {
+      "id": "RULE-C02",
+      "version": "1.0",
+      "conditions": ["pale skin", "dizziness"],
+      "recommended_test": "Red Blood Cell Count (RBC)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: pale skin and dizziness warrant a red blood cell count as part of anemia workup."
+    },
+    {
+      "id": "RULE-C03",
+      "version": "1.0",
+      "conditions": ["pale skin", "weakness"],
+      "recommended_test": "Hematocrit (HCT)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: anemia symptoms warrant a hematocrit measurement alongside hemoglobin."
+    },
+    {
+      "id": "RULE-C04",
+      "version": "1.0",
+      "conditions": ["pale skin", "weakness", "shortness of breath"],
+      "recommended_test": "Mean Corpuscular Volume (MCV)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: MCV helps classify anemia type (e.g. iron-deficiency vs. macrocytic) once anemia symptoms are reported."
+    },
+    {
+      "id": "RULE-C05",
+      "version": "1.0",
+      "conditions": ["easy bruising", "unexplained bleeding"],
+      "recommended_test": "Platelet Count (PLT)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: easy bruising and unexplained bleeding warrant a platelet count to screen for thrombocytopenia."
+    },
+    {
+      "id": "RULE-C06",
+      "version": "1.0",
+      "conditions": ["frequent infections", "fever with fatigue"],
+      "recommended_test": "White Blood Cell Count (WBC)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: frequent infections and fever with fatigue warrant a white blood cell count to screen for an underlying blood disorder."
+    },
+    {
+      "id": "RULE-C07",
+      "version": "1.0",
+      "conditions": ["frequent infections", "bone pain"],
+      "recommended_test": "Neutrophil Percentage (NEUT%)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: frequent infections with bone pain warrant a neutrophil differential as part of a full blood count workup."
+    },
+    {
+      "id": "RULE-C08",
+      "version": "1.0",
+      "conditions": ["frequent infections", "fever with fatigue", "bone pain"],
+      "recommended_test": "Lymphocyte Percentage (LYM%)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: the same symptom cluster warrants a lymphocyte differential alongside the neutrophil count."
+    },
+    {
+      "id": "RULE-C09",
+      "version": "1.0",
+      "conditions": [
+        "pale skin",
+        "weakness",
+        "shortness of breath",
+        "dizziness",
+        "easy bruising",
+        "unexplained bleeding",
+        "frequent infections",
+        "bone pain",
+        "fever with fatigue"
+      ],
+      "recommended_test": "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: any reported blood-disorder symptom warrants MCHC as part of a complete CBC panel."
+    }
+  ]
+}

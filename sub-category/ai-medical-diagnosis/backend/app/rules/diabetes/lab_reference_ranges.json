@@ -1,0 +1,51 @@
+{
+  "$comment": "Versioned reference-range/plausibility config for condition_type=diabetes, rebuilt for the new HbA1c/blood-glucose-based dataset (app/ml/preprocessing/pipeline_diabetes.py) — the previous Pima-dataset feature set (Glucose/BMI/BloodPressure/SkinThickness/Insulin/DiabetesPedigreeFunction/Pregnancies) no longer applies.",
+  "version": "2.0.0",
+  "tests": [
+    {
+      "test_name": "HbA1c Test",
+      "value_type": "numeric",
+      "unit": "%",
+      "reference_range": "4.0-5.6",
+      "plausible_min": 3,
+      "plausible_max": 20
+    },
+    {
+      "test_name": "Fasting Blood Glucose Test",
+      "value_type": "numeric",
+      "unit": "mg/dL",
+      "reference_range": "70-100",
+      "plausible_min": 40,
+      "plausible_max": 400
+    },
+    {
+      "test_name": "Body Mass Index (BMI) Measurement",
+      "value_type": "numeric",
+      "unit": "kg/m^2",
+      "reference_range": "18.5-24.9",
+      "plausible_min": 10,
+      "plausible_max": 80
+    },
+    {
+      "test_name": "Hypertension History",
+      "value_type": "categorical",
+      "unit": null,
+      "reference_range": "false",
+      "allowed_values": ["true", "false"]
+    },
+    {
+      "test_name": "Heart Disease History",
+      "value_type": "categorical",
+      "unit": null,
+      "reference_range": "false",
+      "allowed_values": ["true", "false"]
+    },
+    {
+      "test_name": "Smoking History Assessment",
+      "value_type": "categorical",
+      "unit": null,
+      "reference_range": "never",
+      "allowed_values": ["never", "former", "current", "ever", "not current"]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$comment": "Versioned reference-range/plausibility config for condition_type=liver, consumed by laboratory_service.py. Test names map 1:1 onto indian_liver_patient.csv's features via app/ml/inference/feature_mapping_liver.py. Age/Gender come from the patient profile, not a lab entry (same pattern as heart_disease's Age/Sex previously did).",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "test_name": "Total Bilirubin Test",
+      "value_type": "numeric",
+      "unit": "mg/dL",
+      "reference_range": "0.1-1.2",
+      "plausible_min": 0.1,
+      "plausible_max": 40
+    },
+    {
+      "test_name": "Direct Bilirubin Test",
+      "value_type": "numeric",
+      "unit": "mg/dL",
+      "reference_range": "0.0-0.3",
+      "plausible_min": 0,
+      "plausible_max": 20
+    },
+    {
+      "test_name": "Alkaline Phosphatase Test (ALP)",
+      "value_type": "numeric",
+      "unit": "U/L",
+      "reference_range": "44-147",
+      "plausible_min": 20,
+      "plausible_max": 2000
+    },
+    {
+      "test_name": "Alanine Aminotransferase Test (ALT/SGPT)",
+      "value_type": "numeric",
+      "unit": "U/L",
+      "reference_range": "7-56",
+      "plausible_min": 1,
+      "plausible_max": 2000
+    },
+    {
+      "test_name": "Aspartate Aminotransferase Test (AST/SGOT)",
+      "value_type": "numeric",
+      "unit": "U/L",
+      "reference_range": "10-40",
+      "plausible_min": 1,
+      "plausible_max": 2000
+    },
+    {
+      "test_name": "Total Protein Test",
+      "value_type": "numeric",
+      "unit": "g/dL",
+      "reference_range": "6.0-8.3",
+      "plausible_min": 2,
+      "plausible_max": 12
+    },
+    {
+      "test_name": "Albumin Test",
+      "value_type": "numeric",
+      "unit": "g/dL",
+      "reference_range": "3.5-5.0",
+      "plausible_min": 1,
+      "plausible_max": 6
+    },
+    {
+      "test_name": "Albumin/Globulin Ratio Test",
+      "value_type": "numeric",
+      "unit": null,
+      "reference_range": "1.0-2.5",
+      "plausible_min": 0.1,
+      "plausible_max": 5
+    }
+  ]
+}

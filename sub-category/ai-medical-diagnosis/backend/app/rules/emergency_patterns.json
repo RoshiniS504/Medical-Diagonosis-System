@@ -1,0 +1,18 @@
+{
+  "$comment": "Emergency safety layer (master prompt §39). Checked by rule_engine_service.check_emergency() BEFORE normal test-recommendation rules run. A match displays an emergency warning and sets visits.requires_professional_review = true; it does not attempt a diagnosis, and it does not claim to detect every possible emergency (that limitation is stated in the UI copy and docs/11-confidence-risk.md, not just here).",
+  "version": "0.1.0",
+  "patterns": [
+    {
+      "id": "EMERGENCY-001",
+      "symptom": "chest pain",
+      "min_severity": "severe",
+      "message": "Severe chest pain can indicate a medical emergency (e.g. a heart attack). Seek immediate emergency care."
+    },
+    {
+      "id": "EMERGENCY-002",
+      "symptom": "shortness of breath",
+      "min_severity": "severe",
+      "message": "Severe shortness of breath can indicate a medical emergency. Seek immediate emergency care."
+    }
+  ]
+}

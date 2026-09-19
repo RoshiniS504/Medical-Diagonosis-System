@@ -1,0 +1,51 @@
+age,hypertension,heart_disease,bmi,HbA1c_level,blood_glucose_level,gender,smoking_history
+79.0,0,0,18.67,4.0,155,female,current
+42.0,0,0,27.03,6.1,130,male,former
+24.0,0,0,27.3,4.8,100,female,never
+20.0,0,0,26.41,6.6,159,female,current
+25.0,0,0,34.33,5.7,159,female,not current
+31.0,0,0,20.67,6.1,130,female,current
+28.0,0,0,31.12,5.0,200,male,ever
+26.0,0,0,27.32,5.7,85,male,never
+75.0,0,0,29.52,6.6,200,female,never
+25.0,0,0,27.32,5.8,160,female,never
+25.0,0,0,26.13,3.5,200,female,not current
+43.0,0,0,26.28,4.5,80,female,not current
+56.0,0,0,32.2,5.0,90,female,never
+16.0,0,0,21.72,3.5,80,male,never
+42.0,0,0,33.29,4.8,80,male,never
+24.0,0,0,19.4,5.7,140,female,never
+64.0,1,0,33.12,6.1,160,female,ever
+77.0,0,1,26.4,7.0,130,male,ever
+32.0,0,0,28.9,6.5,155,male,never
+80.0,0,0,21.63,6.1,300,female,former
+23.0,0,0,25.66,3.5,100,female,never
+48.0,0,0,30.52,4.5,130,male,never
+57.0,0,0,26.59,6.1,145,male,current
+61.0,0,0,36.56,6.6,126,female,never
+80.0,0,0,29.54,6.1,300,male,never
+35.0,0,0,44.96,4.8,126,female,current
+40.0,0,0,19.84,6.2,85,male,current
+32.0,0,0,25.82,6.6,200,female,never
+54.0,0,0,29.49,4.0,85,female,not current
+72.0,0,0,28.69,3.5,158,male,ever
+21.0,0,0,19.6,4.8,85,female,not current
+80.0,1,0,30.8,4.0,100,female,former
+62.0,0,0,28.37,4.8,130,male,ever
+30.0,0,0,27.32,6.0,140,female,current
+54.0,0,0,41.9,6.0,145,male,current
+59.0,0,0,25.6,4.0,85,male,ever
+80.0,0,0,27.32,4.0,155,male,never
+55.0,0,0,25.61,3.5,160,male,never
+46.0,0,0,23.64,5.0,90,male,never
+33.0,0,0,42.14,5.7,140,female,never
+53.0,0,0,35.71,3.5,159,male,ever
+45.0,1,0,27.32,6.1,220,male,current
+50.0,0,0,44.97,6.5,159,female,never
+30.0,0,0,23.01,6.0,200,female,never
+48.0,0,0,20.95,6.1,155,female,never
+80.0,0,0,19.01,6.2,80,female,current
+39.0,0,0,19.73,6.6,280,female,current
+64.0,0,1,32.5,8.2,126,male,former
+64.0,0,0,26.54,5.0,140,female,not current
+39.0,0,0,21.98,6.6,85,female,never

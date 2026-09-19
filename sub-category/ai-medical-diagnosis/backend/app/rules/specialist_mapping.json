@@ -1,0 +1,26 @@
+{
+  "$comment": "Versioned, transparent condition_type -> suggested-specialty mapping (master prompt §32). A config lookup, never an ML decision, and never presented as a definitive referral — every consumer must render this as 'Suggested specialist based on the assessment pathway,' not 'AI-selected doctor' (§66). The `slug` values must match the seeded `specialties.slug` column (app/scripts/seed_demo_doctors.py) so a suggestion can be turned directly into a doctor-directory filter. Adding a future disease only needs a new entry here plus a matching diagnostic_rules.json/lab_reference_ranges.json directory — no code change (§22).",
+  "version": "2.0.0",
+  "mapping": {
+    "diabetes": {
+      "specialty": "Diabetologist / Endocrinologist",
+      "slug": "endocrinology"
+    },
+    "liver": {
+      "specialty": "Hepatologist / Gastroenterologist",
+      "slug": "hepatology"
+    },
+    "thyroid": {
+      "specialty": "Endocrinologist",
+      "slug": "endocrinology"
+    },
+    "cbc": {
+      "specialty": "Hematologist",
+      "slug": "hematology"
+    }
+  },
+  "fallback": {
+    "specialty": "General Physician",
+    "slug": "general_practice"
+  }
+}

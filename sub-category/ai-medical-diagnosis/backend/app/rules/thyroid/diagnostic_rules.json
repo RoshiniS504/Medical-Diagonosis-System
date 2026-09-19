@@ -1,0 +1,54 @@
+{
+  "$comment": "Versioned, transparent rule set for condition_type=thyroid, consumed only by rule_engine_service.py. Test names map 1:1 onto thyroidDF.csv's features via app/ml/inference/feature_mapping_thyroid.py.",
+  "ruleset_version": "1.0.0",
+  "rules": [
+    {
+      "id": "RULE-T01",
+      "version": "1.0",
+      "conditions": ["fatigue", "cold intolerance", "weight gain"],
+      "recommended_test": "Thyroid Stimulating Hormone Test (TSH)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: fatigue, cold intolerance, and weight gain are classic hypothyroidism symptoms warranting a TSH test, the first-line thyroid screen."
+    },
+    {
+      "id": "RULE-T02",
+      "version": "1.0",
+      "conditions": ["rapid heartbeat", "heat intolerance", "unexplained weight loss"],
+      "recommended_test": "Thyroid Stimulating Hormone Test (TSH)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: rapid heartbeat, heat intolerance, and unexplained weight loss are classic hyperthyroidism symptoms warranting a TSH test."
+    },
+    {
+      "id": "RULE-T03",
+      "version": "1.0",
+      "conditions": ["rapid heartbeat", "anxiety"],
+      "recommended_test": "Triiodothyronine Test (T3)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: rapid heartbeat and anxiety warrant a T3 test to check for excess thyroid hormone."
+    },
+    {
+      "id": "RULE-T04",
+      "version": "1.0",
+      "conditions": ["fatigue", "dry skin", "hair loss"],
+      "recommended_test": "Total Thyroxine Test (TT4)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: fatigue with dry skin and hair loss warrants a total T4 test as part of baseline thyroid assessment."
+    },
+    {
+      "id": "RULE-T05",
+      "version": "1.0",
+      "conditions": ["neck swelling"],
+      "recommended_test": "Thyroxine Utilization Ratio Test (T4U)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: visible neck swelling (possible goiter) warrants a T4U test to help interpret total T4 accurately."
+    },
+    {
+      "id": "RULE-T06",
+      "version": "1.0",
+      "conditions": ["constipation", "muscle weakness"],
+      "recommended_test": "Free Thyroxine Index Test (FTI)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: constipation and muscle weakness warrant a free thyroxine index test, a calculated estimate of active thyroid hormone."
+    }
+  ]
+}

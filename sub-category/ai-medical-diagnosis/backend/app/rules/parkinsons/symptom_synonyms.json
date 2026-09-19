@@ -1,0 +1,46 @@
+{
+  "$comment": "Versioned, deterministic phrase-to-symptom lookup for condition_type=parkinsons (master prompt §14). Deliberately simple substring matching, not ML/NLP — see app/rules/heart_disease/symptom_synonyms.json for the same rationale. These 8 symptoms are real, self-reportable early Parkinson's presentations; none of them is the actual model input (that's the voice recording) — they only drive whether the rule engine recommends the Voice Acoustic Analysis test.",
+  "synonyms_version": "1.0.0",
+  "symptoms": [
+    {
+      "name": "tremor",
+      "category": "neurological",
+      "phrases": ["tremor", "shaking hand", "shaking hands", "hand tremor", "resting tremor", "my hand shakes"]
+    },
+    {
+      "name": "muscle stiffness",
+      "category": "neurological",
+      "phrases": ["muscle stiffness", "stiff muscles", "rigidity", "feeling stiff", "stiffness in my limbs"]
+    },
+    {
+      "name": "slowness of movement",
+      "category": "neurological",
+      "phrases": ["slowness of movement", "moving slowly", "bradykinesia", "everything feels slow", "slow to start moving"]
+    },
+    {
+      "name": "balance problems",
+      "category": "neurological",
+      "phrases": ["balance problems", "trouble with balance", "unsteady", "losing my balance", "poor balance"]
+    },
+    {
+      "name": "soft or monotone voice",
+      "category": "speech",
+      "phrases": ["soft voice", "monotone voice", "quiet voice", "voice getting quieter", "people say i mumble", "flat voice"]
+    },
+    {
+      "name": "small handwriting",
+      "category": "motor",
+      "phrases": ["small handwriting", "handwriting getting smaller", "micrographia", "my writing shrinks"]
+    },
+    {
+      "name": "reduced facial expression",
+      "category": "motor",
+      "phrases": ["reduced facial expression", "blank expression", "masked face", "people say i look serious all the time"]
+    },
+    {
+      "name": "loss of sense of smell",
+      "category": "sensory",
+      "phrases": ["loss of sense of smell", "cant smell", "can't smell", "reduced smell", "loss of smell"]
+    }
+  ]
+}

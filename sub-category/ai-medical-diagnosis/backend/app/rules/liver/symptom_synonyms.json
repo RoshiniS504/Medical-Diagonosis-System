@@ -1,0 +1,46 @@
+{
+  "$comment": "Versioned, deterministic phrase-to-symptom lookup for condition_type=liver (master prompt §14). Deliberately simple substring matching, not ML/NLP.",
+  "synonyms_version": "1.0.0",
+  "symptoms": [
+    {
+      "name": "yellowing of skin or eyes",
+      "category": "hepatic",
+      "phrases": ["jaundice", "yellow skin", "yellowing skin", "yellow eyes", "yellowing of eyes", "yellowing of skin"]
+    },
+    {
+      "name": "dark urine",
+      "category": "hepatic",
+      "phrases": ["dark urine", "dark colored urine", "brown urine"]
+    },
+    {
+      "name": "abdominal pain",
+      "category": "gastrointestinal",
+      "phrases": ["abdominal pain", "stomach pain", "belly pain", "pain in abdomen", "pain in stomach"]
+    },
+    {
+      "name": "abdominal swelling",
+      "category": "gastrointestinal",
+      "phrases": ["abdominal swelling", "swollen belly", "bloated stomach", "ascites", "stomach swelling"]
+    },
+    {
+      "name": "fatigue",
+      "category": "general",
+      "phrases": ["fatigue", "tiredness", "exhausted", "low energy", "no energy"]
+    },
+    {
+      "name": "loss of appetite",
+      "category": "gastrointestinal",
+      "phrases": ["loss of appetite", "not hungry", "reduced appetite", "no appetite"]
+    },
+    {
+      "name": "nausea",
+      "category": "gastrointestinal",
+      "phrases": ["nausea", "feeling sick", "queasy", "nauseated"]
+    },
+    {
+      "name": "swelling in legs or ankles",
+      "category": "hepatic",
+      "phrases": ["swelling in legs", "swollen legs", "swollen ankles", "leg swelling", "ankle swelling", "edema"]
+    }
+  ]
+}

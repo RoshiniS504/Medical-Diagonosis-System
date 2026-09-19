@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (premium healthcare SaaS design system pass).
+   --radius stays the original 12px scale (buttons, inputs, chips — already
+   within the 10-12px range this system targets); --radius-md/--radius-lg
+   are new, larger steps for cards and panels/modals, matching the brief's
+   differentiated radius scale rather than one size used everywhere. */
+:root {
+  --background: 210 40% 98%;
+  --foreground: 215 28% 17%;
+  --primary: 199 89% 32%;
+  --muted: 215 16% 47%;
+  --border: 214 32% 88%;
+  --radius: 0.75rem;      /* 12px — buttons, inputs, chips */
+  --radius-md: 1.125rem;  /* 18px — cards */
+  --radius-lg: 1.375rem;  /* 22px — large panels, modals */
+
+  --risk-low: 152 60% 36%;
+  --risk-moderate: 38 92% 45%;
+  --risk-high: 0 72% 45%;
+  --risk-uncertain: 215 16% 47%;
+  /* Light tint surfaces for banners, e.g. the emergency warning — defined
+     directly rather than via a Tailwind opacity modifier, since the
+     --risk-* tokens above aren't declared with the <alpha-value>
+     placeholder Tailwind's modifier syntax requires. */
+  --risk-high-surface: 0 72% 96%;
+  --risk-low-surface: 152 55% 95%;
+  --risk-moderate-surface: 38 85% 94%;
+  --risk-uncertain-surface: 215 20% 94%;
+
+  /* Extremely subtle, diffuse elevation — never a hard floating-card
+     shadow. Values are plain rgba, not HSL triplets like the tokens
+     above, since box-shadow needs a full color+alpha per layer. */
+  --shadow-sm: 0 1px 2px rgba(18, 24, 33, 0.04), 0 1px 1px rgba(18, 24, 33, 0.03);
+  --shadow-md: 0 12px 28px -12px rgba(18, 24, 33, 0.12), 0 2px 8px -2px rgba(18, 24, 33, 0.05);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 222 30% 10%;
+    --foreground: 210 40% 96%;
+    --primary: 199 89% 60%;
+    --muted: 215 16% 65%;
+    --border: 217 19% 27%;
+    --risk-high-surface: 0 40% 18%;
+    --risk-low-surface: 152 35% 15%;
+    --risk-moderate-surface: 38 45% 16%;
+    --risk-uncertain-surface: 215 20% 18%;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24), 0 1px 1px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 14px 32px -14px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* Slow, ambient drift for the decorative gradient orbs behind hero/header
+   banners (components/ui/HeroPattern.tsx) — subtle enough to read as
+   "alive" rather than distracting, and covered by the reduced-motion
+   override below like every other animation in the app. */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-2%, 3%) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

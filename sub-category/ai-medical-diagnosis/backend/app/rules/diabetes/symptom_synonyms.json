@@ -1,0 +1,53 @@
+{
+  "$comment": "Versioned, deterministic phrase-to-symptom lookup for condition_type=diabetes (master prompt §14). Deliberately simple substring matching, not ML/NLP — see app/rules/heart_disease/symptom_synonyms.json for the same rationale.",
+  "synonyms_version": "1.0.0",
+  "symptoms": [
+    {
+      "name": "excessive thirst",
+      "category": "endocrine",
+      "phrases": ["excessive thirst", "increased thirst", "very thirsty", "always thirsty", "extreme thirst"]
+    },
+    {
+      "name": "frequent urination",
+      "category": "endocrine",
+      "phrases": ["frequent urination", "urinating a lot", "peeing a lot", "frequent peeing", "urinating frequently"]
+    },
+    {
+      "name": "increased hunger",
+      "category": "endocrine",
+      "phrases": ["increased hunger", "always hungry", "excessive hunger", "constant hunger"]
+    },
+    {
+      "name": "unexplained weight loss",
+      "category": "endocrine",
+      "phrases": ["weight loss", "losing weight", "unexplained weight loss", "losing weight without trying"]
+    },
+    {
+      "name": "fatigue",
+      "category": "general",
+      "phrases": ["fatigue", "tiredness", "exhausted", "low energy", "no energy"]
+    },
+    {
+      "name": "blurred vision",
+      "category": "ophthalmic",
+      "phrases": ["blurred vision", "blurry vision", "vision is blurry", "trouble seeing clearly"]
+    },
+    {
+      "name": "slow healing sores",
+      "category": "dermatologic",
+      "phrases": ["slow healing sores", "wounds heal slowly", "cuts take long to heal", "slow healing wounds"]
+    },
+    {
+      "name": "numbness or tingling",
+      "category": "neurological",
+      "phrases": [
+        "numbness in my hands",
+        "numbness in my feet",
+        "tingling in my hands",
+        "tingling in my feet",
+        "numbness or tingling",
+        "pins and needles"
+      ]
+    }
+  ]
+}

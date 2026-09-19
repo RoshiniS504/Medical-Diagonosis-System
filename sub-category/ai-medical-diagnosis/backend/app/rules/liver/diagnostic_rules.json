@@ -1,0 +1,79 @@
+{
+  "$comment": "Versioned, transparent rule set for condition_type=liver, consumed only by rule_engine_service.py. Test names map 1:1 onto indian_liver_patient.csv's features via app/ml/inference/feature_mapping_liver.py.",
+  "ruleset_version": "1.0.0",
+  "rules": [
+    {
+      "id": "RULE-L01",
+      "version": "1.0",
+      "conditions": ["yellowing of skin or eyes", "dark urine"],
+      "recommended_test": "Total Bilirubin Test",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: jaundice (yellowing of skin/eyes) and dark urine are classic signs of elevated bilirubin, warranting a total bilirubin test."
+    },
+    {
+      "id": "RULE-L02",
+      "version": "1.0",
+      "conditions": ["yellowing of skin or eyes"],
+      "recommended_test": "Direct Bilirubin Test",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: jaundice also warrants a direct bilirubin test to distinguish the underlying cause."
+    },
+    {
+      "id": "RULE-L03",
+      "version": "1.0",
+      "conditions": ["abdominal pain", "abdominal swelling"],
+      "recommended_test": "Alkaline Phosphatase Test (ALP)",
+      "priority": "high",
+      "explanation": "Configured symptom rule triggered: abdominal pain/swelling warrants an ALP test to screen for bile-duct-related liver dysfunction."
+    },
+    {
+      "id": "RULE-L04",
+      "version": "1.0",
+      "conditions": ["fatigue", "loss of appetite"],
+      "recommended_test": "Alanine Aminotransferase Test (ALT/SGPT)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: fatigue and loss of appetite warrant an ALT test, a sensitive marker of liver cell injury."
+    },
+    {
+      "id": "RULE-L05",
+      "version": "1.0",
+      "conditions": ["nausea"],
+      "recommended_test": "Aspartate Aminotransferase Test (AST/SGOT)",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: nausea warrants an AST test as part of baseline liver function assessment."
+    },
+    {
+      "id": "RULE-L06",
+      "version": "1.0",
+      "conditions": ["swelling in legs or ankles"],
+      "recommended_test": "Total Protein Test",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: leg/ankle swelling can reflect low protein production, warranting a total protein test."
+    },
+    {
+      "id": "RULE-L07",
+      "version": "1.0",
+      "conditions": ["swelling in legs or ankles", "abdominal swelling"],
+      "recommended_test": "Albumin Test",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: fluid retention symptoms warrant an albumin test, since low albumin drives fluid leakage into tissue."
+    },
+    {
+      "id": "RULE-L08",
+      "version": "1.0",
+      "conditions": [
+        "yellowing of skin or eyes",
+        "dark urine",
+        "abdominal pain",
+        "abdominal swelling",
+        "fatigue",
+        "loss of appetite",
+        "nausea",
+        "swelling in legs or ankles"
+      ],
+      "recommended_test": "Albumin/Globulin Ratio Test",
+      "priority": "standard",
+      "explanation": "Configured symptom rule triggered: any reported liver-related symptom warrants an albumin/globulin ratio test as part of a complete liver panel."
+    }
+  ]
+}

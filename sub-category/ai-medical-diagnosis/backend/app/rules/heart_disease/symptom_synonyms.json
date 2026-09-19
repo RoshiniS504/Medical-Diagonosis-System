@@ -1,0 +1,63 @@
+{
+  "$comment": "Versioned, deterministic phrase-to-symptom lookup for condition_type=heart_disease (master prompt §14). Deliberately simple substring matching, not ML/NLP.",
+  "synonyms_version": "1.0.0",
+  "symptoms": [
+    {
+      "name": "chest pain",
+      "category": "cardiac",
+      "phrases": ["chest pain", "chest tightness", "chest discomfort", "pain in my chest", "pain in chest"]
+    },
+    {
+      "name": "exercise induced angina",
+      "category": "cardiac",
+      "phrases": [
+        "chest pain during exercise",
+        "chest pain when exercising",
+        "chest pain with exertion",
+        "angina during activity",
+        "pain when exerting myself",
+        "pain when i exercise"
+      ]
+    },
+    {
+      "name": "palpitations",
+      "category": "cardiac",
+      "phrases": ["palpitations", "heart racing", "heart pounding", "irregular heartbeat", "heart skipping"]
+    },
+    {
+      "name": "shortness of breath",
+      "category": "respiratory",
+      "phrases": ["shortness of breath", "breathlessness", "difficulty breathing", "can't breathe", "cant breathe", "short of breath"]
+    },
+    {
+      "name": "cough",
+      "category": "respiratory",
+      "phrases": ["cough", "coughing"]
+    },
+    {
+      "name": "fever",
+      "category": "general",
+      "phrases": ["fever", "high temperature", "high temp", "feeling hot", "pyrexia"]
+    },
+    {
+      "name": "body pain",
+      "category": "musculoskeletal",
+      "phrases": ["body pain", "body ache", "muscle pain", "aches all over", "body aches"]
+    },
+    {
+      "name": "headache",
+      "category": "neurological",
+      "phrases": ["headache", "head pain", "migraine"]
+    },
+    {
+      "name": "dizziness",
+      "category": "neurological",
+      "phrases": ["dizziness", "dizzy", "lightheaded", "light headed"]
+    },
+    {
+      "name": "fatigue",
+      "category": "general",
+      "phrases": ["fatigue", "tiredness", "exhausted", "low energy", "no energy"]
+    }
+  ]
+}

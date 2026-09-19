@@ -1,0 +1,118 @@
+{
+  "$comment": "Versioned reference-range/plausibility config for condition_type=cbc, consumed by laboratory_service.py. Plausible bounds here are real physiological limits, not the raw training file's own min/max — diagnosed_cbc_data_v4.csv contains a number of physically impossible values (e.g. negative HGB/MCV, NEUT% over 5000) that the model was still trained on, but that a *new* real-world lab entry going forward should never be validated against as if they were plausible.",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "test_name": "White Blood Cell Count (WBC)",
+      "value_type": "numeric",
+      "unit": "x10^3/uL",
+      "reference_range": "4-11",
+      "plausible_min": 1,
+      "plausible_max": 50
+    },
+    {
+      "test_name": "Lymphocyte Percentage (LYM%)",
+      "value_type": "numeric",
+      "unit": "%",
+      "reference_range": "20-40",
+      "plausible_min": 1,
+      "plausible_max": 70
+    },
+    {
+      "test_name": "Neutrophil Percentage (NEUT%)",
+      "value_type": "numeric",
+      "unit": "%",
+      "reference_range": "40-70",
+      "plausible_min": 1,
+      "plausible_max": 95
+    },
+    {
+      "test_name": "Lymphocyte Count (LYM#)",
+      "value_type": "numeric",
+      "unit": "x10^3/uL",
+      "reference_range": "1.0-4.8",
+      "plausible_min": 0.1,
+      "plausible_max": 20
+    },
+    {
+      "test_name": "Neutrophil Count (NEUT#)",
+      "value_type": "numeric",
+      "unit": "x10^3/uL",
+      "reference_range": "1.8-7.7",
+      "plausible_min": 0.1,
+      "plausible_max": 30
+    },
+    {
+      "test_name": "Red Blood Cell Count (RBC)",
+      "value_type": "numeric",
+      "unit": "M/uL",
+      "reference_range": "4.2-5.9",
+      "plausible_min": 1,
+      "plausible_max": 8
+    },
+    {
+      "test_name": "Hemoglobin (HGB)",
+      "value_type": "numeric",
+      "unit": "g/dL",
+      "reference_range": "12.0-17.5",
+      "plausible_min": 2,
+      "plausible_max": 20
+    },
+    {
+      "test_name": "Hematocrit (HCT)",
+      "value_type": "numeric",
+      "unit": "%",
+      "reference_range": "36-52",
+      "plausible_min": 5,
+      "plausible_max": 65
+    },
+    {
+      "test_name": "Mean Corpuscular Volume (MCV)",
+      "value_type": "numeric",
+      "unit": "fL",
+      "reference_range": "80-100",
+      "plausible_min": 40,
+      "plausible_max": 130
+    },
+    {
+      "test_name": "Mean Corpuscular Hemoglobin (MCH)",
+      "value_type": "numeric",
+      "unit": "pg",
+      "reference_range": "27-33",
+      "plausible_min": 10,
+      "plausible_max": 45
+    },
+    {
+      "test_name": "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+      "value_type": "numeric",
+      "unit": "g/dL",
+      "reference_range": "32-36",
+      "plausible_min": 15,
+      "plausible_max": 40
+    },
+    {
+      "test_name": "Platelet Count (PLT)",
+      "value_type": "numeric",
+      "unit": "x10^3/uL",
+      "reference_range": "150-450",
+      "plausible_min": 5,
+      "plausible_max": 1000
+    },
+    {
+      "test_name": "Platelet Distribution Width (PDW)",
+      "value_type": "numeric",
+      "unit": "%",
+      "reference_range": "9-17",
+      "plausible_min": 5,
+      "plausible_max": 25
+    },
+    {
+      "test_name": "Plateletcrit (PCT)",
+      "value_type": "numeric",
+      "unit": "%",
+      "reference_range": "0.1-0.5",
+      "plausible_min": 0.01,
+      "plausible_max": 1.5
+    }
+  ]
+}

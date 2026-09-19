@@ -1,0 +1,46 @@
+{
+  "$comment": "Versioned reference-range/plausibility config for condition_type=thyroid, consumed by laboratory_service.py. Plausible bounds verified directly against thyroidDF.csv's own min/max per column (pandas describe()), not assumed generic lab ranges — TT4/FTI in particular run far wider than typical textbook reference intervals in this dataset. Age/sex come from the patient profile.",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "test_name": "Thyroid Stimulating Hormone Test (TSH)",
+      "value_type": "numeric",
+      "unit": "mIU/L",
+      "reference_range": "0.4-4.0",
+      "plausible_min": 0.001,
+      "plausible_max": 600
+    },
+    {
+      "test_name": "Triiodothyronine Test (T3)",
+      "value_type": "numeric",
+      "unit": "ng/dL",
+      "reference_range": "0.8-2.0",
+      "plausible_min": 0.01,
+      "plausible_max": 25
+    },
+    {
+      "test_name": "Total Thyroxine Test (TT4)",
+      "value_type": "numeric",
+      "unit": "ug/dL",
+      "reference_range": "60-140",
+      "plausible_min": 1,
+      "plausible_max": 700
+    },
+    {
+      "test_name": "Thyroxine Utilization Ratio Test (T4U)",
+      "value_type": "numeric",
+      "unit": null,
+      "reference_range": "0.7-1.3",
+      "plausible_min": 0.1,
+      "plausible_max": 3
+    },
+    {
+      "test_name": "Free Thyroxine Index Test (FTI)",
+      "value_type": "numeric",
+      "unit": null,
+      "reference_range": "60-140",
+      "plausible_min": 1,
+      "plausible_max": 1000
+    }
+  ]
+}

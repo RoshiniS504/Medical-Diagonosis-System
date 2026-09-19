@@ -1,0 +1,32 @@
+{
+  "feature_importance_ranking": [
+    {
+      "feature": "T3",
+      "mean_abs_shap": 0.14584402309114486
+    },
+    {
+      "feature": "TSH",
+      "mean_abs_shap": 0.09744820109502932
+    },
+    {
+      "feature": "FTI",
+      "mean_abs_shap": 0.06616135559789584
+    },
+    {
+      "feature": "TT4",
+      "mean_abs_shap": 0.05661852127686793
+    },
+    {
+      "feature": "T4U",
+      "mean_abs_shap": 0.017046254861189273
+    },
+    {
+      "feature": "age",
+      "mean_abs_shap": 0.012666800232583438
+    },
+    {
+      "feature": "sex",
+      "mean_abs_shap": 0.007192462353583752
+    }
+  ]
+}

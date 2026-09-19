@@ -1,0 +1,51 @@
+{
+  "$comment": "Versioned, deterministic phrase-to-symptom lookup for condition_type=cbc (master prompt §14). Deliberately simple substring matching, not ML/NLP.",
+  "synonyms_version": "1.0.0",
+  "symptoms": [
+    {
+      "name": "pale skin",
+      "category": "hematologic",
+      "phrases": ["pale skin", "paleness", "looking pale", "pallor"]
+    },
+    {
+      "name": "weakness",
+      "category": "general",
+      "phrases": ["weakness", "feeling weak", "general weakness"]
+    },
+    {
+      "name": "shortness of breath",
+      "category": "respiratory",
+      "phrases": ["shortness of breath", "breathless", "out of breath", "hard to breathe", "trouble breathing"]
+    },
+    {
+      "name": "dizziness",
+      "category": "neurological",
+      "phrases": ["dizziness", "dizzy", "lightheaded", "feeling faint"]
+    },
+    {
+      "name": "easy bruising",
+      "category": "hematologic",
+      "phrases": ["easy bruising", "bruising easily", "unexplained bruises", "bruises easily"]
+    },
+    {
+      "name": "unexplained bleeding",
+      "category": "hematologic",
+      "phrases": ["unexplained bleeding", "bleeding easily", "nosebleeds", "gum bleeding", "bleeding gums"]
+    },
+    {
+      "name": "frequent infections",
+      "category": "immunologic",
+      "phrases": ["frequent infections", "getting sick often", "recurrent infections", "catching infections easily"]
+    },
+    {
+      "name": "bone pain",
+      "category": "musculoskeletal",
+      "phrases": ["bone pain", "aching bones", "pain in bones"]
+    },
+    {
+      "name": "fever with fatigue",
+      "category": "general",
+      "phrases": ["fever and fatigue", "fever with tiredness", "persistent fever", "low grade fever and tired"]
+    }
+  ]
+}

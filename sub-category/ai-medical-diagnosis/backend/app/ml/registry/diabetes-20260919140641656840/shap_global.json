@@ -1,0 +1,36 @@
+{
+  "feature_importance_ranking": [
+    {
+      "feature": "blood_glucose_level",
+      "mean_abs_shap": 0.1084812461626351
+    },
+    {
+      "feature": "HbA1c_level",
+      "mean_abs_shap": 0.08865949071701314
+    },
+    {
+      "feature": "age",
+      "mean_abs_shap": 0.025280760627412108
+    },
+    {
+      "feature": "bmi",
+      "mean_abs_shap": 0.018042079956397273
+    },
+    {
+      "feature": "hypertension",
+      "mean_abs_shap": 0.004477702514855998
+    },
+    {
+      "feature": "gender",
+      "mean_abs_shap": 0.0032593963649563736
+    },
+    {
+      "feature": "heart_disease",
+      "mean_abs_shap": 0.0022818059015813565
+    },
+    {
+      "feature": "smoking_history",
+      "mean_abs_shap": 0.000385870368913891
+    }
+  ]
+}

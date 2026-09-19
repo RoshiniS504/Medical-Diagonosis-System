@@ -1,0 +1,44 @@
+{
+  "feature_importance_ranking": [
+    {
+      "feature": "Albumin",
+      "mean_abs_shap": 0.04621823868011937
+    },
+    {
+      "feature": "Total_Protiens",
+      "mean_abs_shap": 0.044319864497176134
+    },
+    {
+      "feature": "Direct_Bilirubin",
+      "mean_abs_shap": 0.039991966065722424
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.036700045941198335
+    },
+    {
+      "feature": "Alamine_Aminotransferase",
+      "mean_abs_shap": 0.034846909338857146
+    },
+    {
+      "feature": "Total_Bilirubin",
+      "mean_abs_shap": 0.02958222355920924
+    },
+    {
+      "feature": "Alkaline_Phosphotase",
+      "mean_abs_shap": 0.022887738456353723
+    },
+    {
+      "feature": "Aspartate_Aminotransferase",
+      "mean_abs_shap": 0.016718388671498486
+    },
+    {
+      "feature": "Albumin_and_Globulin_Ratio",
+      "mean_abs_shap": 0.014029303101037815
+    },
+    {
+      "feature": "Gender",
+      "mean_abs_shap": 0.004938560553773115
+    }
+  ]
+}

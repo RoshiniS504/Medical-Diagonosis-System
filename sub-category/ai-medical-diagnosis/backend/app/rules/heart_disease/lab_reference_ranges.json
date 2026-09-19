@@ -1,0 +1,76 @@
+{
+  "$comment": "Versioned reference-range/plausibility config for condition_type=heart_disease (master prompt §17), consumed by laboratory_service.py. Test names/allowed_values are chosen to map 1:1 onto backend/app/ml/datasets/heart_disease/heart.csv's columns via app/ml/preprocessing/heart_disease/labels.py. Ranges are standard adult reference intervals or physically-plausible bounds for a demonstration system, not a substitute for a real laboratory's own ranges (docs/19-risk-register.md).",
+  "version": "2.0.0",
+  "tests": [
+    {
+      "test_name": "Chest Pain Type Assessment",
+      "value_type": "categorical",
+      "unit": null,
+      "reference_range": "asymptomatic",
+      "allowed_values": ["typical angina", "atypical angina", "non-anginal pain", "asymptomatic"]
+    },
+    {
+      "test_name": "Resting Blood Pressure Measurement",
+      "value_type": "numeric",
+      "unit": "mmHg",
+      "reference_range": "90-120",
+      "plausible_min": 40,
+      "plausible_max": 260
+    },
+    {
+      "test_name": "Lipid Panel (Serum Cholesterol)",
+      "value_type": "numeric",
+      "unit": "mg/dL",
+      "reference_range": "125-200",
+      "plausible_min": 50,
+      "plausible_max": 600
+    },
+    {
+      "test_name": "Fasting Blood Sugar",
+      "value_type": "categorical",
+      "unit": null,
+      "reference_range": "false",
+      "allowed_values": ["true", "false"],
+      "$comment": "true = fasting blood sugar > 120 mg/dL, matching the dataset's own FastingBS definition directly rather than asking for a raw glucose number and re-deriving the same threshold."
+    },
+    {
+      "test_name": "Resting Electrocardiogram (ECG)",
+      "value_type": "categorical",
+      "unit": null,
+      "reference_range": "normal",
+      "allowed_values": ["normal", "st-t abnormality", "left ventricular hypertrophy"]
+    },
+    {
+      "test_name": "Maximum Heart Rate Assessment",
+      "value_type": "numeric",
+      "unit": "bpm",
+      "reference_range": "100-190",
+      "plausible_min": 40,
+      "plausible_max": 240
+    },
+    {
+      "test_name": "Exercise ST Depression (Oldpeak)",
+      "value_type": "numeric",
+      "unit": "mm ST depression",
+      "reference_range": "0-1",
+      "plausible_min": -3,
+      "plausible_max": 10
+    },
+    {
+      "test_name": "Exercise ST Segment Slope",
+      "value_type": "categorical",
+      "unit": null,
+      "reference_range": "up",
+      "allowed_values": ["up", "flat", "down"]
+    },
+    {
+      "test_name": "Complete Blood Count (CBC)",
+      "value_type": "numeric",
+      "unit": "g/dL (hemoglobin)",
+      "reference_range": "12-17.5",
+      "plausible_min": 3,
+      "plausible_max": 25,
+      "$comment": "Not one of the model's 11 features — a generically reasonable clinical test recommended for fever (RULE-H10), kept for realism."
+    }
+  ]
+}
