@@ -34,6 +34,7 @@ from app.api.routes import (
     tests,
     visits,
     voice_samples,
+    multi_agent,
 )
 from app.core.config import settings
 from app.core.exceptions import (
@@ -89,6 +90,7 @@ app.include_router(specialists.router)
 app.include_router(doctors.router)
 app.include_router(appointments.router)
 app.include_router(doctor_portal.router)
+app.include_router(multi_agent.router)
 
 
 @app.get("/health")

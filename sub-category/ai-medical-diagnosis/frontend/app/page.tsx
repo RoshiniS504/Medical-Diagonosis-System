@@ -6,18 +6,15 @@ import {
   Cpu,
   BarChart2,
   ArrowRight,
-  Heart,
-  Mic,
   FileCode,
   MessageSquareText,
   FlaskConical,
   Sparkles,
   Stethoscope,
-  Droplet,
   Brain,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { MedicalDisclaimer } from "@/components/medical/MedicalDisclaimer";
 import { HeroPattern } from "@/components/ui/HeroPattern";
@@ -53,36 +50,6 @@ const JOURNEY_STEPS = [
     title: "Review With a Professional",
     description: "See SHAP explanations and book a doctor for high-risk or uncertain cases.",
     icon: Stethoscope,
-  },
-];
-
-const CONDITIONS = [
-  {
-    title: "Heart Disease Assessment",
-    short: "Heart Disease",
-    description: "Evaluates cardiovascular symptoms, blood pressure, cholesterol, and exercise ECG parameters.",
-    cta: "Start Heart Disease Assessment",
-    icon: Heart,
-    tint: "bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400",
-    image: "/images/heart-disease-infographic.jpg",
-  },
-  {
-    title: "Diabetes Mellitus Assessment",
-    short: "Diabetes",
-    description: "Assesses glucose, BMI, insulin levels, age, and metabolic indicators from clinical lab data.",
-    cta: "Start Diabetes Assessment",
-    icon: Droplet,
-    tint: "bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400",
-    image: "/images/diabetes-infographic.jpg",
-  },
-  {
-    title: "Parkinson's Voice Assessment",
-    short: "Parkinson's",
-    description: "Extracts 18 real acoustic features (Jitter, Shimmer, HNR, DFA) from sustained-vowel audio recordings.",
-    cta: "Start Voice Assessment",
-    icon: Mic,
-    tint: "bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400",
-    image: "/images/parkinsons-infographic.jpg",
   },
 ];
 
@@ -135,9 +102,6 @@ export default function LandingPage() {
             <Link href="#how-it-works" className="hover:text-[hsl(var(--foreground))] transition-colors">
               How It Works
             </Link>
-            <Link href="#conditions" className="hover:text-[hsl(var(--foreground))] transition-colors">
-              Conditions
-            </Link>
             <Link href="#trust" className="hover:text-[hsl(var(--foreground))] transition-colors">
               Trust & Safety
             </Link>
@@ -183,7 +147,7 @@ export default function LandingPage() {
 
               <p className="text-base sm:text-lg text-[hsl(var(--muted))] leading-relaxed max-w-xl">
                 Transform patient-reported symptoms, laboratory results, and voice-acoustic recordings into structured,
-                transparent, explainable insights for heart disease, diabetes and Parkinson&apos;s.
+                transparent, explainable insights.
               </p>
 
               <ul className="flex flex-wrap gap-3">
@@ -212,7 +176,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Hero Image with floating cards */}
+            {/* Hero Image with floating card */}
             <div className="relative mx-auto w-full max-w-xl">
               <div className="overflow-hidden rounded-[2rem] border border-white/80 dark:border-slate-700 shadow-[var(--shadow-md)]">
                 <Image
@@ -223,18 +187,6 @@ export default function LandingPage() {
                   priority
                   className="h-auto w-full object-cover"
                 />
-              </div>
-
-              <div className="absolute -top-4 -right-2 sm:-right-6 hidden sm:block rounded-2xl border border-[hsl(var(--border))] bg-white/95 dark:bg-slate-900/95 backdrop-blur p-3 shadow-[var(--shadow-md)] space-y-2 w-44">
-                <p className="text-[11px] font-semibold text-[hsl(var(--muted))] px-1">Supported Conditions</p>
-                {CONDITIONS.map(({ title, short, icon: Icon, tint }) => (
-                  <div key={title} className="flex items-center gap-2">
-                    <span className={`p-1.5 rounded-lg ${tint}`}>
-                      <Icon className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="text-xs font-semibold">{short}</span>
-                  </div>
-                ))}
               </div>
 
               <div className="absolute -bottom-5 left-4 sm:-left-6 flex items-center gap-3 rounded-2xl border border-[hsl(var(--border))] bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 py-3 shadow-[var(--shadow-md)]">
@@ -313,57 +265,6 @@ export default function LandingPage() {
                   </div>
                 ))}
               </div>
-            </div>
-          </section>
-
-          {/* Supported Conditions */}
-          <section id="conditions" className="scroll-mt-24 space-y-6">
-            <div className="relative isolate overflow-hidden rounded-[var(--radius-lg)] bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700 text-white shadow-[var(--shadow-md)]">
-              <div className="grid sm:grid-cols-[1fr_auto] items-center">
-                <div className="p-8 sm:p-10 space-y-3">
-                  <h2 className="text-xs font-bold uppercase tracking-widest text-sky-100">Supported Conditions</h2>
-                  <p className="text-2xl sm:text-3xl font-bold">Three Conditions. One Platform.</p>
-                  <p className="text-sm text-sky-100 max-w-lg leading-relaxed">
-                    Disease-aware clinical workflows — from symptoms to validated lab data or voice analysis — each with
-                    transparent, explainable results.
-                  </p>
-                </div>
-                <Image
-                  src="/images/heart-brain.png"
-                  alt="Illustration of a heart, brain and stethoscope"
-                  width={176}
-                  height={225}
-                  className="hidden sm:block h-full max-h-60 w-auto object-cover [mask-image:linear-gradient(to_right,transparent,black_30%)]"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CONDITIONS.map(({ title, description, cta, icon: Icon, tint, image }) => (
-                <Card key={title} className="flex flex-col overflow-hidden hover:shadow-[var(--shadow-md)]">
-                  <Image
-                    src={image}
-                    alt=""
-                    width={480}
-                    height={320}
-                    className="h-36 w-full object-cover object-top"
-                  />
-                  <CardHeader>
-                    <div className={`p-2.5 rounded-xl w-fit mb-2 ${tint}`}>
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <CardTitle className="text-base">{title}</CardTitle>
-                    <CardDescription className="text-xs leading-relaxed">{description}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="pt-0 mt-auto">
-                    <Link href="/register">
-                      <Button variant="outline" size="sm" className="w-full">
-                        {cta}
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
             </div>
           </section>
 
