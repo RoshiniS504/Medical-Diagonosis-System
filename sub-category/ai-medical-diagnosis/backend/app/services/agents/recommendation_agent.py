@@ -24,7 +24,7 @@ class RecommendationAgent:
         symptom_names = [s["name"] for s in symptoms if "name" in s]
         
         # 2. Evaluate clinical rules via rule_engine_service
-        raw_recommendations = rule_engine_service.evaluate_symptoms(condition_type, symptom_names)
+        raw_recommendations = rule_engine_service.evaluate_rules(set(symptom_names), condition_type)
         
         recommended_tests = []
         rule_versions = set()
