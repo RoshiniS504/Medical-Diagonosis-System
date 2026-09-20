@@ -31,6 +31,9 @@ reportlab==4.2.5
 # Conversational assistant (used from Phase 18 onward)
 anthropic==0.34.2
 
+# XLSX reading for recommendation dataset (Phase 2 — medical test recommendations)
+openpyxl==3.1.5
+
 # Testing
 pytest==8.3.3
 pytest-asyncio==0.24.0

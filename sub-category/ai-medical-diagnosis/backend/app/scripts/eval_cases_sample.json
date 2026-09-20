@@ -1,0 +1,92 @@
+[
+  {
+    "id": "eval_001",
+    "symptoms": ["frequent urination", "excessive thirst", "fatigue", "blurred vision"],
+    "expected_tests": ["HbA1c"],
+    "notes": "Classic diabetes presentation"
+  },
+  {
+    "id": "eval_002",
+    "symptoms": ["fatigue", "pallor", "shortness of breath", "weakness"],
+    "expected_tests": ["CBC"],
+    "notes": "Anaemia / haematological presentation"
+  },
+  {
+    "id": "eval_003",
+    "symptoms": ["jaundice", "abdominal pain", "nausea", "dark urine", "fatigue"],
+    "expected_tests": ["LFT"],
+    "notes": "Liver disease presentation"
+  },
+  {
+    "id": "eval_004",
+    "symptoms": ["weight gain", "cold intolerance", "fatigue", "constipation", "hair loss"],
+    "expected_tests": ["TFT"],
+    "notes": "Hypothyroidism presentation"
+  },
+  {
+    "id": "eval_005",
+    "symptoms": ["heart palpitations", "weight loss", "heat intolerance", "anxiety", "tremors"],
+    "expected_tests": ["TFT"],
+    "notes": "Hyperthyroidism presentation"
+  },
+  {
+    "id": "eval_006",
+    "symptoms": ["fever", "body aches", "headache", "cough", "fatigue"],
+    "expected_tests": ["CBC"],
+    "notes": "Influenza-like illness — CBC often recommended"
+  },
+  {
+    "id": "eval_007",
+    "symptoms": ["frequent urination", "increased hunger", "unexplained weight loss", "slow healing wounds"],
+    "expected_tests": ["HbA1c"],
+    "notes": "Diabetes with additional metabolic symptoms"
+  },
+  {
+    "id": "eval_008",
+    "symptoms": ["unusual bleeding", "bruising", "frequent infections", "night sweats"],
+    "expected_tests": ["CBC"],
+    "notes": "Haematological malignancy concern"
+  },
+  {
+    "id": "eval_009",
+    "symptoms": ["loss of appetite", "right upper quadrant pain", "nausea", "pale stools"],
+    "expected_tests": ["LFT"],
+    "notes": "Liver pathology indicators"
+  },
+  {
+    "id": "eval_010",
+    "symptoms": ["neck swelling", "fatigue", "dry skin", "depression", "slow heart rate"],
+    "expected_tests": ["TFT"],
+    "notes": "Thyroid-specific symptoms"
+  },
+  {
+    "id": "eval_011",
+    "symptoms": ["fatigue", "frequent infections"],
+    "expected_tests": ["CBC"],
+    "notes": "Minimal symptom set — CBC expected"
+  },
+  {
+    "id": "eval_012",
+    "symptoms": ["tingling in hands", "blurred vision", "fatigue", "increased thirst"],
+    "expected_tests": ["HbA1c"],
+    "notes": "Diabetic neuropathy early signs"
+  },
+  {
+    "id": "eval_013",
+    "symptoms": ["yellowing of skin", "itching", "swollen abdomen"],
+    "expected_tests": ["LFT"],
+    "notes": "Cirrhosis / hepatic symptoms"
+  },
+  {
+    "id": "eval_014",
+    "symptoms": ["fatigue", "cold hands and feet", "hair thinning", "weight gain"],
+    "expected_tests": ["TFT"],
+    "notes": "Subclinical hypothyroidism"
+  },
+  {
+    "id": "eval_015",
+    "symptoms": ["random blood sugar elevation", "increased thirst", "fatigue"],
+    "expected_tests": ["HbA1c"],
+    "notes": "Elevated blood sugar concern"
+  }
+]

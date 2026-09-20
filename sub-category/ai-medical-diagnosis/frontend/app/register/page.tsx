@@ -92,7 +92,7 @@ export default function RegisterPage() {
                 type="password"
                 label="Password"
                 placeholder="••••••••"
-                helperText="Minimum 8 characters"
+                helperText="Minimum 10 characters"
                 error={errors.password?.message}
                 {...register("password")}
               />

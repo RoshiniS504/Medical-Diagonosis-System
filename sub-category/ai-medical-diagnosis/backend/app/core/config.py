@@ -14,13 +14,15 @@ class Settings(BaseSettings):
     environment: str = "development"
     log_level: str = "info"
 
-    database_url: str = "postgresql+psycopg2://medapp:change_me@db:5432/medical_diagnosis"
+    database_url: str = "postgresql+psycopg2://medapp:change_me@localhost:5432/medical_diagnosis"
 
     jwt_secret: str = "change_me_to_a_long_random_value"
     jwt_algorithm: str = "HS256"
     jwt_expiration_minutes: int = 30
 
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str = (
+        "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001"
+    )
 
     model_path: str = "/app/app/ml/registry/current"
     confidence_threshold_high: float = 0.75

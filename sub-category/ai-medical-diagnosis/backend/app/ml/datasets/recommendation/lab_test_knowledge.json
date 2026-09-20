@@ -1,0 +1,158 @@
+[
+  {
+    "test_name": "CBC",
+    "aliases": [
+      "complete blood count",
+      "blood count",
+      "full blood count",
+      "fbc",
+      "cbc",
+      "haematology panel",
+      "hematology panel",
+      "complete blood count (cbc)"
+    ],
+    "purpose": "Evaluates red blood cells, white blood cells, haemoglobin, haematocrit, and platelets to screen for infections, anaemia, leukaemia, and other haematological conditions.",
+    "supported_by_project": true,
+    "condition_key": "cbc",
+    "related_symptoms": [
+      "fatigue",
+      "pallor",
+      "frequent infections",
+      "unusual bleeding",
+      "bruising",
+      "weakness",
+      "shortness of breath",
+      "fever",
+      "night sweats",
+      "unexplained weight loss"
+    ],
+    "when_to_consider": [
+      "suspected anaemia",
+      "recurrent or persistent infections",
+      "unexplained fatigue or weakness",
+      "unusual or unexplained bruising or bleeding",
+      "monitoring during chemotherapy or immunosuppressive therapy"
+    ],
+    "notes": "Directly supported by the project CBC ML model (diagnosed_cbc_data_v4.csv). Dataset contains 549 rows referencing this test."
+  },
+  {
+    "test_name": "LFT",
+    "aliases": [
+      "liver function test",
+      "liver function tests",
+      "liver function tests (lfts)",
+      "lft",
+      "liver panel",
+      "hepatic function panel",
+      "liver function",
+      "liver tests",
+      "alt",
+      "ast",
+      "bilirubin test",
+      "albumin test"
+    ],
+    "purpose": "Measures enzymes, proteins, and substances produced or processed by the liver (ALT, AST, ALP, bilirubin, albumin) to assess liver health and detect liver damage, inflammation, or disease.",
+    "supported_by_project": true,
+    "condition_key": "liver",
+    "related_symptoms": [
+      "jaundice",
+      "yellowing of skin or eyes",
+      "abdominal pain",
+      "right upper quadrant pain",
+      "nausea",
+      "vomiting",
+      "fatigue",
+      "dark urine",
+      "pale stools",
+      "swelling in abdomen",
+      "loss of appetite"
+    ],
+    "when_to_consider": [
+      "suspected liver disease or hepatitis",
+      "alcohol use disorder evaluation",
+      "monitoring drug-induced liver injury",
+      "jaundice investigation",
+      "routine monitoring in patients on hepatotoxic medications"
+    ],
+    "notes": "Supported by the project liver ML model (indian_liver_patient.csv). Dataset contains 250 rows referencing Liver Function Tests."
+  },
+  {
+    "test_name": "TFT",
+    "aliases": [
+      "thyroid function test",
+      "thyroid function tests",
+      "thyroid panel",
+      "tft",
+      "thyroid test",
+      "thyroid screening",
+      "tsh test",
+      "thyroid-stimulating hormone test",
+      "free t4 test",
+      "free t3 test",
+      "thyroid hormone test",
+      "thyroid function"
+    ],
+    "purpose": "Measures thyroid-stimulating hormone (TSH), free T3, and free T4 to evaluate thyroid gland function and diagnose hypothyroidism, hyperthyroidism, and related conditions.",
+    "supported_by_project": true,
+    "condition_key": "thyroid",
+    "related_symptoms": [
+      "unexpected weight gain",
+      "unexpected weight loss",
+      "fatigue",
+      "cold intolerance",
+      "heat intolerance",
+      "heart palpitations",
+      "hair loss",
+      "dry skin",
+      "constipation",
+      "anxiety",
+      "depression",
+      "neck swelling",
+      "goitre"
+    ],
+    "when_to_consider": [
+      "suspected hypothyroidism or hyperthyroidism",
+      "unexplained weight changes",
+      "neck swelling or goitre",
+      "monitoring known thyroid disease",
+      "evaluation of heart palpitations or arrhythmia"
+    ],
+    "notes": "Supported by the project thyroid ML model (thyroidDF.csv). Dataset contains 150 rows referencing Thyroid Function Tests."
+  },
+  {
+    "test_name": "HbA1c",
+    "aliases": [
+      "hba1c",
+      "hemoglobin a1c",
+      "haemoglobin a1c",
+      "glycated hemoglobin",
+      "glycated haemoglobin",
+      "glycosylated hemoglobin",
+      "a1c",
+      "hb a1c",
+      "hemoglobin a1c (hba1c) test",
+      "hba1c test"
+    ],
+    "purpose": "Measures the average blood glucose level over the previous 2–3 months by assessing the percentage of haemoglobin bound to glucose. Used to diagnose and monitor diabetes and pre-diabetes.",
+    "supported_by_project": true,
+    "condition_key": "diabetes",
+    "related_symptoms": [
+      "frequent urination",
+      "excessive thirst",
+      "unexplained weight loss",
+      "increased hunger",
+      "blurred vision",
+      "fatigue",
+      "slow-healing wounds",
+      "tingling or numbness in hands or feet",
+      "frequent infections"
+    ],
+    "when_to_consider": [
+      "suspected type 1 or type 2 diabetes",
+      "pre-diabetes screening",
+      "monitoring glycaemic control in known diabetic patients",
+      "assessment of long-term blood glucose management"
+    ],
+    "notes": "Supported by the project diabetes ML model (diabetes_prediction_dataset.csv). Dataset contains 150 rows referencing HbA1c / Hemoglobin A1c."
+  }
+]
