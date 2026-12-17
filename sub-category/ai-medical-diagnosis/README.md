@@ -1,99 +1,58 @@
 # AI Medical Diagnosis Decision-Support System
 
-A multi-disease academic decision-support system: patient-reported symptoms
-→ a versioned, transparent rule engine's test recommendations → validated
-laboratory results (or, for Parkinson's, a voice recording) → a calibrated
-machine-learning prediction — built with secure auth, audit logging, and a
-Docker Compose deployment. Three conditions are wired end-to-end today:
-**heart disease**, **diabetes**, and **Parkinson's** (via voice-acoustic
-analysis of a sustained-vowel recording).
+An academic web application that organizes patient-reported symptoms,
+laboratory results, and voice data into an explainable decision-support
+workflow for heart disease, diabetes, and Parkinson's disease. It supports
+clinical review and is not a substitute for professional medical care.
 
-> **This is a decision-support / academic demonstration system.** It is not an
-> autonomous doctor, not a diagnostic device, and not a substitute for
-> professional medical care. See [`docs/13-privacy.md`](docs/13-privacy.md)
-> and the in-app disclaimer.
+## Features
 
-Full specification: [`../AI_Medical_Diagnosis_Master_Prompt.md`](../AI_Medical_Diagnosis_Master_Prompt.md).
-**Build status / phase tracker (the authoritative, up-to-date source):**
-[`PROGRESS.md`](PROGRESS.md).
+- Patient accounts, profiles, and audit logging.
+- Symptom capture, rule-based test recommendations, and Ollama-generated
+  follow-up questions with safety checks and deterministic fallbacks.
+- Laboratory result entry and voice-acoustic feature analysis.
+- Condition-specific ML training and inference pipelines, calibrated
+  confidence, SHAP explanations, and risk summaries.
+- Context-aware conversation, visit history, and generated PDF reports.
 
-## Implemented capabilities
+## Technology and architecture
 
-| | Status |
+| Area | Technologies |
 |---|---|
-| Auth (register/login/JWT/Argon2id), patient profile, audit logging | ✅ Built |
-| Symptom capture (text + voice), rule-based test recommendation | ✅ Built, all 3 conditions |
-| Laboratory result entry + validation | ✅ Built, heart_disease + diabetes |
-| Voice recording + acoustic feature extraction (Praat/ffmpeg/nolds) | ✅ Built, parkinsons — 18 of 22 features real; 4 explicitly not implemented (no established library equivalent) |
-| ML training/inference code (all 3 conditions) | ✅ Training and inference code complete; see `backend/app/ml/README.md` |
-| Prediction API | ✅ Built — fails closed with `503` until a model is actually trained |
-| Calibrated confidence label (HIGH/MODERATE/LOW + uncertainty state) | ✅ Built, all 3 conditions |
-| SHAP local + global explanation | ✅ Built, all 3 conditions — model-agnostic explainer (not algorithm-specific), see `docs/10-xai-methodology.md` |
-| Risk engine (LOW/MODERATE/HIGH/UNCERTAIN + professional-review escalation) | ✅ Built, all 3 conditions — see `docs/11-confidence-risk.md`'s decision table |
-| Conversational assistant, visit management, PDF reports | ✅ Built |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| Backend | Python, FastAPI, Pydantic, SQLAlchemy, Alembic |
+| Database | PostgreSQL |
+| AI and ML | Ollama (local LLM), scikit-learn, SHAP |
+| Cloud architecture | AWS Application Load Balancer, ECS/Fargate, private RDS PostgreSQL |
+| Local deployment | Docker Compose |
 
-See [`PROGRESS.md`](PROGRESS.md) for the full phase-by-phase breakdown,
-what each phase actually built, and every bug caught and fixed along the
-way.
+Ollama supports local language-model features such as symptom follow-up and
+context-aware conversation. The AWS-oriented architecture describes a
+container-based cloud deployment with managed PostgreSQL.
 
 ## Workflow
 
-```
-Symptoms → Rule-Based Test Recommendation → Laboratory Results → Validation
-  → ML Prediction → Calibrated Confidence → SHAP Explanation → Risk Assessment
-  → Professional Review Recommendation → Contextual Conversation
-  → Visit History → PDF Report
-```
+Symptoms -> Test recommendations -> Laboratory results or voice sample ->
+ML prediction and confidence -> SHAP explanation and risk summary ->
+Conversation, visit history, and PDF report.
 
-## Stack
+## Run locally
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js, React, TypeScript, Tailwind CSS, React Hook Form, Zod, Recharts (SHAP bar chart) |
-| Backend | Python, FastAPI, Pydantic, SQLAlchemy, Alembic |
-| Database | PostgreSQL |
-| Auth | JWT, Argon2id |
-| ML | pandas, NumPy, scikit-learn, joblib, SHAP (model-agnostic local/global explanations), praat-parselmouth + nolds (voice-acoustic features), ffmpeg (audio transcoding) |
-| Testing | Pytest (real suite) |
-
-## Datasets
-
-Three user-supplied CSVs, committed at `backend/app/ml/datasets/{condition}/`
-(no network fetch): `heart_disease/heart.csv` (Kaggle Heart Failure
-Prediction, 918 rows), `diabetes/diabetes.csv` (Pima Indians, 768 rows),
-`parkinsons/parkinsons.csv` (Oxford voice dataset, 195 recordings from 31
-subjects). See `docs/06-dataset.md` for verified data-quality quirks,
-license notes, and limitations.
-
-## Documentation
-
-See [`docs/`](docs/) for the full planning package: requirements, architecture,
-database design, API design, dataset/data dictionary, ML methodology, XAI
-methodology, confidence/risk design, security, privacy, testing, deployment,
-requirement traceability, risk register, and viva prep.
-
-## Local development
+Create a `.env` file from `.env.example`, configure the required environment
+variables, then start the services:
 
 ```bash
-cp .env.example .env         # fill in secrets before running
-docker-compose up --build
+docker compose up --build
 ```
 
 - Frontend: http://localhost:3000
-- Backend: http://localhost:8000 (health check: `GET /health`)
-- API docs: http://localhost:8000/docs
+- Backend: http://localhost:8000
+- API documentation: http://localhost:8000/docs
 
-Once running, train a model before predictions will work:
+See [`docs/`](docs/) for architecture, API, privacy, and user documentation.
 
-```bash
-cd backend
-python -m app.ml.training.train_heart_disease
-python -m app.ml.training.train_diabetes
-python -m app.ml.training.train_parkinsons
-```
+## Medical disclaimer
 
-## Disclaimer
-
-This system provides AI-assisted decision-support information for
-demonstration and educational purposes. It is not a substitute for
-professional medical diagnosis, treatment, or emergency care.
+This system provides educational decision-support information. It does not
+provide a medical diagnosis or replace advice from a qualified healthcare
+professional.
