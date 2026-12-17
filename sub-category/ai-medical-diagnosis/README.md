@@ -17,7 +17,7 @@ Full specification: [`../AI_Medical_Diagnosis_Master_Prompt.md`](../AI_Medical_D
 **Build status / phase tracker (the authoritative, up-to-date source):**
 [`PROGRESS.md`](PROGRESS.md).
 
-## What's actually built vs. planned
+## Implemented capabilities
 
 | | Status |
 |---|---|
@@ -30,19 +30,19 @@ Full specification: [`../AI_Medical_Diagnosis_Master_Prompt.md`](../AI_Medical_D
 | Calibrated confidence label (HIGH/MODERATE/LOW + uncertainty state) | ✅ Built, all 3 conditions |
 | SHAP local + global explanation | ✅ Built, all 3 conditions — model-agnostic explainer (not algorithm-specific), see `docs/10-xai-methodology.md` |
 | Risk engine (LOW/MODERATE/HIGH/UNCERTAIN + professional-review escalation) | ✅ Built, all 3 conditions — see `docs/11-confidence-risk.md`'s decision table |
-| Conversational assistant, PDF reports | ⬜ Not started |
+| Conversational assistant, visit management, PDF reports | ✅ Built |
 
 See [`PROGRESS.md`](PROGRESS.md) for the full phase-by-phase breakdown,
 what each phase actually built, and every bug caught and fixed along the
 way.
 
-## Workflow (target — see table above for what's live today)
+## Workflow
 
 ```
 Symptoms → Rule-Based Test Recommendation → Laboratory Results → Validation
   → ML Prediction → Calibrated Confidence → SHAP Explanation → Risk Assessment
-  → Professional Review Recommendation → Contextual Conversation → Visit History
-  → PDF Report → Secure Cloud Storage
+  → Professional Review Recommendation → Contextual Conversation
+  → Visit History → PDF Report
 ```
 
 ## Stack
@@ -54,12 +54,7 @@ Symptoms → Rule-Based Test Recommendation → Laboratory Results → Validatio
 | Database | PostgreSQL |
 | Auth | JWT, Argon2id |
 | ML | pandas, NumPy, scikit-learn, joblib, SHAP (model-agnostic local/global explanations), praat-parselmouth + nolds (voice-acoustic features), ffmpeg (audio transcoding) |
-| Testing | Pytest (real suite; Playwright e2e planned) |
-| Deployment | Docker, Docker Compose (AWS-ready architecture, not yet cloud-deployed) |
-
-Not yet in the stack: the Anthropic Claude conversational assistant,
-ReportLab PDF generation, and shadcn/ui — all planned per `PROGRESS.md`,
-not implemented, so not claimed here until they are.
+| Testing | Pytest (real suite) |
 
 ## Datasets
 
