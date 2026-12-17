@@ -25,7 +25,7 @@ Full specification: [`../AI_Medical_Diagnosis_Master_Prompt.md`](../AI_Medical_D
 | Symptom capture (text + voice), rule-based test recommendation | ✅ Built, all 3 conditions |
 | Laboratory result entry + validation | ✅ Built, heart_disease + diabetes |
 | Voice recording + acoustic feature extraction (Praat/ffmpeg/nolds) | ✅ Built, parkinsons — 18 of 22 features real; 4 explicitly not implemented (no established library equivalent) |
-| ML training/inference code (all 3 conditions) | ✅ Code complete, **not yet executed** — no Python interpreter in the environment this was built in; run it yourself (`backend/app/ml/README.md`) |
+| ML training/inference code (all 3 conditions) | ✅ Training and inference code complete; see `backend/app/ml/README.md` |
 | Prediction API | ✅ Built — fails closed with `503` until a model is actually trained |
 | Calibrated confidence label (HIGH/MODERATE/LOW + uncertainty state) | ✅ Built, all 3 conditions |
 | SHAP local + global explanation | ✅ Built, all 3 conditions — model-agnostic explainer (not algorithm-specific), see `docs/10-xai-methodology.md` |
